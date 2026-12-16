@@ -1,0 +1,131 @@
+.dialog {
+  width: calc(100% - 24px);
+  max-height: min(88dvh, 780px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text, #eef1f8);
+  overflow: visible;
+
+  &::backdrop {
+    background: rgb(5 8 15 / 72%);
+    backdrop-filter: blur(4px);
+  }
+
+  &[open] {
+    animation: pop 180ms ease-out;
+  }
+}
+
+.small {
+  max-width: 420px;
+}
+
+.medium {
+  max-width: 580px;
+}
+
+.panel {
+  display: flex;
+  max-height: inherit;
+  flex-direction: column;
+  border: 1px solid #2a3248;
+  border-radius: 22px;
+  background: #161b29;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 70%);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 10px 20px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+  }
+}
+
+.close {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #2a3248;
+  border-radius: 12px;
+  background: #1d2334;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: #252c40;
+  }
+}
+
+.body {
+  min-height: 0;
+  padding: 4px 20px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.55;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid #232a3d;
+
+  > * {
+    flex: 1 1 160px;
+  }
+}
+
+/* На телефонах — нижня шторка */
+@media (max-width: 560px) {
+  .dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    margin: auto 0 0;
+
+    &[open] {
+      animation: slideUp 220ms ease-out;
+    }
+  }
+
+  .panel {
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .body {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+}
